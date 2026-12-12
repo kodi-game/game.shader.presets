@@ -17,6 +17,7 @@
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
     </assets>
+    <summary lang="ca_ES">Compatibilitat amb els predefinits de shaders</summary>
     <summary lang="cs_CZ">Podpora předvoleb shaderů</summary>
     <summary lang="en_GB">Shader Preset Support</summary>
     <summary lang="es_ES">Soporte de Preajustes de Sombreado</summary>
@@ -24,6 +25,7 @@
     <summary lang="ru_RU">Поддержка предустановок шейдеров</summary>
     <summary lang="sv_SE">Stöd för shader-förval</summary>
     <summary lang="zh_CN">着色器预设支持</summary>
+    <description lang="ca_ES">Aquesta biblioteca proporciona compatibilitat amb els metashaders de libretro.</description>
     <description lang="cs_CZ">Tato knihovna poskytuje podporu pro meta shadery Libretro.</description>
     <description lang="en_GB">This library provides support for libretro meta shaders.</description>
     <description lang="es_ES">Esta librería soporta meta-sombreados de libretro.</description>
