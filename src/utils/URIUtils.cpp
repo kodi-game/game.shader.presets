@@ -43,7 +43,12 @@ bool URIUtils::IsAbsPath(const std::string &path)
   if (path.empty())
     return false;
 
-  return IsDOSPath(path) || path[0] == '/';
+  return IsDOSPath(path) || path[0] == '/' || IsURL(path);
+}
+
+bool URIUtils::IsURL(const std::string &path)
+{
+  return path.find("://") != std::string::npos;
 }
 
 std::string URIUtils::GetDirectory(const std::string &strFilePath)
@@ -109,7 +114,13 @@ bool URIUtils::HasSlashAtEnd(const std::string& strFile)
 
 std::string URIUtils::CanonicalizePath(const std::string& path)
 {
-  if (IsDOSPath(path))
+  if (IsURL(path))
+  {
+    // Leave the protocol alone, its slashes would be merged
+    const size_t pos = path.find("://") + 3;
+    return path.substr(0, pos) + CanonicalizePath(path.substr(pos), '/');
+  }
+  else if (IsDOSPath(path))
   {
     std::string dosPath = path;
     StringUtils::Replace(dosPath, '/', '\\');

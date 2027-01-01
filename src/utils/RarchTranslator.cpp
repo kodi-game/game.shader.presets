@@ -397,7 +397,11 @@ void CRarchTranslator::TranslateRelativePath(char *&absPath, const char *relPath
 {
   std::string strAbsPath;
 
-  if (URIUtils::IsAbsPath(relPath))
+  if (URIUtils::IsURL(relPath))
+  {
+    strAbsPath = URIUtils::CanonicalizePath(relPath);
+  }
+  else if (URIUtils::IsAbsPath(relPath))
   {
     strAbsPath = relPath;
   }

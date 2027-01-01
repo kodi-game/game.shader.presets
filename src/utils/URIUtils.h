@@ -31,6 +31,9 @@ public:
 
   static bool IsAbsPath(const std::string &path);
 
+  /*! \brief Whether a path is opened through Kodi's VFS by protocol, e.g. smb:// */
+  static bool IsURL(const std::string &path);
+
   static std::string GetDirectory(const std::string &strFilePath);
 
   static std::string AddFileToFolder(const std::string& strFolder, const std::string& strFile);
