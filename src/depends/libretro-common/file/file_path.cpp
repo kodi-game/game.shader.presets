@@ -610,6 +610,9 @@ bool path_is_absolute(const char *path)
    {
       if (path[0] == '/')
          return true;
+      /* A Kodi VFS path, e.g. smb://server/share/file */
+      if (strstr(path, "://"))
+         return true;
 #if defined(_WIN32)
       /* Many roads lead to Rome...
        * Note: Drive letter can only be 1 character long */
@@ -900,6 +903,9 @@ void pathname_conform_slashes_to_os(char *s)
 {
    /* Conform slashes to OS standard so we get proper matching */
    char *p;
+   /* A Kodi VFS path keeps its slashes on every OS */
+   if (strstr(s, "://"))
+      return;
    for (p = s; *p; p++)
       if (*p == '/' || *p == '\\')
          *p = PATH_DEFAULT_SLASH_C();
